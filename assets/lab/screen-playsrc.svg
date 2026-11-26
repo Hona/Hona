@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400">
+  
+  <defs>
+    <radialGradient id="crtBg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#1a0b19"/>
+      <stop offset="100%" stop-color="#08040a"/>
+    </radialGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="rgba(0,0,0,0.22)"/>
+    </pattern>
+    <filter id="bloom" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glitch">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.35" numOctaves="1" result="noise">
+        <animate attributeName="seed" from="1" to="30" dur="3.5s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G">
+        <animate attributeName="scale" values="0;0;0;0;0;0;0;6;0;0;3;0;0;0;0;0" dur="4.8s" repeatCount="indefinite"/>
+      </feDisplacementMap>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="18" y="18" width="844" height="364" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <rect x="2" y="2" width="876" height="396" rx="24" fill="#11161d" stroke="#26303d" stroke-width="3"/>
+  <rect x="18" y="18" width="844" height="364" rx="18" fill="url(#crtBg)" stroke="#f472b6" stroke-opacity="0.45" stroke-width="1.5"/>
+  <g clip-path="url(#screenClip)">
+    <rect x="18" y="18" width="844" height="34" fill="rgba(244,114,182,0.1)"/>
+    <text x="42" y="39" class="mono" font-size="12" font-weight="700" fill="#f472b6">PLAYSRC.BSP // TF2 IN THE BROWSER + SOURCE 1 GEOMETRY + LIBGHOSTTY WASM</text>
+
+    <!-- Perspective floor grid -->
+    <g stroke="#f472b6" stroke-opacity="0.24" stroke-width="1.2">
+      <line x1="18" y1="310" x2="862" y2="310"/>
+      <line x1="18" y1="340" x2="862" y2="340"/>
+      <line x1="18" y1="372" x2="862" y2="372"/>
+      <line x1="440" y1="160" x2="40" y2="382"/>
+      <line x1="440" y1="160" x2="220" y2="382"/>
+      <line x1="440" y1="160" x2="440" y2="382"/>
+      <line x1="440" y1="160" x2="660" y2="382"/>
+      <line x1="440" y1="160" x2="840" y2="382"/>
+    </g>
+
+    <!-- BSP ramp wireframe -->
+    <polygon points="120,310 310,190 360,310" fill="rgba(244,114,182,0.14)" stroke="#f472b6" stroke-width="2"/>
+    <polygon points="560,310 660,210 760,310" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2"/>
+
+    <!-- Animated rocket-jump arc -->
+    <path id="jumpArc" d="M 110,295 Q 320,40 530,220 T 760,150" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="5 6" stroke-opacity="0.6"/>
+    <g filter="url(#bloom)">
+      <circle r="10" fill="#fde047">
+        <animateMotion dur="2.4s" repeatCount="indefinite" path="M 110,295 Q 320,40 530,220 T 760,150"/>
+      </circle>
+    </g>
+
+    <text x="48" y="102" class="mono" font-size="22" font-weight="900" fill="#fbcfe8">CURSED GRAPHICS &amp; BROWSER EXPERIMENTS</text>
+    <text x="48" y="128" class="mono" font-size="13" fill="#cbd5e1">• playsrc — Play Team Fortress 2 directly in the browser</text>
+    <text x="48" y="150" class="mono" font-size="13" fill="#cbd5e1">• bsp-to-glb — First-principles Source 1 BSP brush exporter in Rust</text>
+    <text x="48" y="172" class="mono" font-size="13" fill="#cbd5e1">• libghostty-js &amp; opencode-crt — Wasm WebGL terminal + curved CRT shader</text>
+    <rect x="18" y="18" width="844" height="364" fill="url(#scanlines)"/>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+    .cursor { animation: blink 1s step-end infinite; }
+  </style>
+  <rect x="2" y="2" width="876" height="396" rx="18" fill="#f3f1ea" stroke="#18181b" stroke-width="2.5"/>
+  <rect x="18" y="18" width="844" height="364" rx="10" fill="#fffdf8" stroke="#18181b" stroke-width="1.5"/>
+  <rect x="18" y="18" width="844" height="34" fill="#18181b"/>
+  <circle cx="38" cy="35" r="5" fill="#ff5f56"/>
+  <circle cx="56" cy="35" r="5" fill="#ffbd2e"/>
+  <circle cx="74" cy="35" r="5" fill="#27c93f"/>
+  <text x="96" y="39" class="mono" font-size="12" font-weight="700" fill="#fff">LIGHT MODE DETECTED :: RETRO PAPER TERMINAL // @HONA</text>
+  <text x="46" y="114" class="mono" font-size="52" font-weight="900" fill="#18181b" letter-spacing="5">LUKE PARKER</text>
+  <text x="46" y="140" class="mono" font-size="14" fill="#0070f3" font-weight="700">Anomaly Core · OpenCode · Rune · Strobe · Mesh · Brisbane</text>
+  <g class="mono" font-size="13.5" fill="#27272a">
+    <text x="46" y="186">01  <tspan font-weight="800">anomalyco/opencode</tspan> — terminal-first AI coding agent</text>
+    <text x="46" y="214">02  <tspan font-weight="800">anomalyco/rune + gpui</tspan> — native Rust UI framework</text>
+    <text x="46" y="242">03  <tspan font-weight="800">strobe + mesh + blaze</tspan> — profiler, device mesh, 92x Rust builds</text>
+    <text x="46" y="270">04  <tspan font-weight="800">playsrc + libghostty-js</tspan> — TF2 &amp; Ghostty in the browser</text>
+  </g>
+  <rect x="44" y="302" width="792" height="54" rx="6" fill="#f4f4f5" stroke="#18181b" stroke-width="1.2"/>
+  <text x="62" y="326" class="mono" font-size="12" fill="#0070f3" font-weight="700">TIP: Switch GitHub to Dark Mode for Phosphor CRT Shaders, or resize window narrower!</text>
+  <text x="62" y="346" class="mono" font-size="12" fill="#18181b">$ ready <tspan class="cursor">█</tspan></text>
+</svg>

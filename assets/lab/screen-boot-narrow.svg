@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @keyframes shake { 0%,100%{transform:translate(0,0)} 25%{transform:translate(-3px,2px)} 75%{transform:translate(3px,-2px)} }
+    .sh { animation: shake 0.35s infinite; }
+  </style>
+  <rect x="2" y="2" width="876" height="396" rx="20" fill="#1f0909" stroke="#ef4444" stroke-width="4"/>
+  <g class="sh">
+    <text x="440" y="135" text-anchor="middle" class="mono" font-size="42" font-weight="900" fill="#ef4444">⚠ WINDOW TOO SMALL! ⚠</text>
+  </g>
+  <text x="440" y="190" text-anchor="middle" class="mono" font-size="19" fill="#fca5a5">YOU TRIGGERED THE &lt;picture media="(max-width: 720px)"&gt; EASTER EGG</text>
+  <text x="440" y="232" text-anchor="middle" class="mono" font-size="15" fill="#e2e8f0">Zero JavaScript. Pure GitHub Markdown + CSS Media Query State Machine.</text>
+  <rect x="220" y="270" width="440" height="58" rx="10" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="440" y="305" text-anchor="middle" class="mono" font-size="16" font-weight="800" fill="#fef08a">DRAG WINDOW WIDER TO RESTORE CRT</text>
+</svg>

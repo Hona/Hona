@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400">
+  
+  <defs>
+    <radialGradient id="crtBg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#0b1714"/>
+      <stop offset="100%" stop-color="#040807"/>
+    </radialGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="rgba(0,0,0,0.22)"/>
+    </pattern>
+    <filter id="bloom" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glitch">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.35" numOctaves="1" result="noise">
+        <animate attributeName="seed" from="1" to="30" dur="3.5s" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G">
+        <animate attributeName="scale" values="0;0;0;0;0;0;0;6;0;0;3;0;0;0;0;0" dur="4.8s" repeatCount="indefinite"/>
+      </feDisplacementMap>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="18" y="18" width="844" height="364" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
+    @keyframes scanRoll { 0%{transform:translateY(-60px)} 100%{transform:translateY(420px)} }
+    @keyframes type1 { 0%,8%{opacity:0} 9%,100%{opacity:1} }
+    @keyframes type2 { 0%,20%{opacity:0} 21%,100%{opacity:1} }
+    @keyframes type3 { 0%,34%{opacity:0} 35%,100%{opacity:1} }
+    @keyframes type4 { 0%,48%{opacity:0} 49%,100%{opacity:1} }
+    @keyframes pulseBar { 0%,100%{opacity:0.45} 50%{opacity:1} }
+    .cursor { animation: blink 1s step-end infinite; }
+    .roll { animation: scanRoll 5.5s linear infinite; }
+    .l1 { animation: type1 3s ease both; }
+    .l2 { animation: type2 3s ease both; }
+    .l3 { animation: type3 3s ease both; }
+    .l4 { animation: type4 3s ease both; }
+    .bar { animation: pulseBar 2s ease-in-out infinite; }
+  </style>
+  <!-- CRT Bezel -->
+  <rect x="2" y="2" width="876" height="396" rx="24" fill="#11161d" stroke="#26303d" stroke-width="3"/>
+  <rect x="18" y="18" width="844" height="364" rx="18" fill="url(#crtBg)" stroke="#00ff9d" stroke-opacity="0.35" stroke-width="1.5"/>
+  <g clip-path="url(#screenClip)" filter="url(#glitch)">
+    <!-- Subtle grid -->
+    <g stroke="#00ff9d" stroke-opacity="0.06" stroke-width="1">
+      <line x1="18" y1="80" x2="862" y2="80"/>
+      <line x1="18" y1="140" x2="862" y2="140"/>
+      <line x1="18" y1="200" x2="862" y2="200"/>
+      <line x1="18" y1="260" x2="862" y2="260"/>
+      <line x1="18" y1="320" x2="862" y2="320"/>
+    </g>
+    <!-- Top Status Bar -->
+    <rect x="18" y="18" width="844" height="34" fill="rgba(0,255,157,0.09)"/>
+    <circle cx="40" cy="35" r="5" fill="#00ff9d" filter="url(#bloom)"/>
+    <text x="54" y="39" class="mono" font-size="12" font-weight="700" fill="#00ff9d">HONA@BRISBANE-AEST :: ANOMALY CORE // OPENCODE + RUNE</text>
+    <text x="840" y="39" text-anchor="end" class="mono" font-size="11" fill="#5eead4">SVG-ONLY · 0 JS · CRT SHADER</text>
+
+    <!-- Giant ASCII/Block Header -->
+    <text x="44" y="112" class="mono" font-size="54" font-weight="900" fill="#00ff9d" filter="url(#bloom)" letter-spacing="6">LUKE PARKER</text>
+    <text x="46" y="138" class="mono" font-size="14" fill="#99f6e4" letter-spacing="2">@Hona · @LukeParkerDev · Brisbane, Australia</text>
+
+    <!-- Boot lines -->
+    <g class="mono" font-size="13.5">
+      <text x="46" y="182" class="l1" fill="#64748b">[0.004s] <tspan fill="#e2e8f0">mount</tspan> <tspan fill="#00ff9d" font-weight="700">anomalyco/opencode</tspan> <tspan fill="#94a3b8">— AI coding agent built for the terminal</tspan></text>
+      <text x="46" y="210" class="l2" fill="#64748b">[0.019s] <tspan fill="#e2e8f0">compile</tspan> <tspan fill="#38bdf8" font-weight="700">anomalyco/rune + gpui</tspan> <tspan fill="#94a3b8">— native Rust desktop UI, killing Electron bloat</tspan></text>
+      <text x="46" y="238" class="l3" fill="#64748b">[0.041s] <tspan fill="#e2e8f0">attach</tspan> <tspan fill="#fbbf24" font-weight="700">strobe + mesh + blaze</tspan> <tspan fill="#94a3b8">— profiling, multi-device mesh, 92x Rust builds</tspan></text>
+      <text x="46" y="266" class="l4" fill="#64748b">[0.088s] <tspan fill="#e2e8f0">render</tspan> <tspan fill="#f472b6" font-weight="700">playsrc + opencode-crt</tspan> <tspan fill="#94a3b8">— TF2 in the browser, Source BSP, CRT shaders</tspan></text>
+    </g>
+
+    <!-- Interactive prompt footer -->
+    <rect x="44" y="302" width="792" height="54" rx="8" fill="rgba(0,0,0,0.45)" stroke="#00ff9d" stroke-opacity="0.3"/>
+    <text x="62" y="325" class="mono" font-size="12" fill="#00ff9d">$ hona --status --mode=real</text>
+    <text x="62" y="344" class="mono" font-size="12" fill="#cbd5e1">shipping native tools, frontier agent harnesses, and cursed browser graphics <tspan class="cursor" fill="#00ff9d">█</tspan></text>
+
+    <!-- Rolling CRT refresh bar -->
+    <rect class="roll" x="18" y="0" width="844" height="44" fill="rgba(0,255,157,0.045)"/>
+    <!-- Scanlines -->
+    <rect x="18" y="18" width="844" height="364" fill="url(#scanlines)"/>
+  </g>
+  <!-- Power LED -->
+  <circle cx="844" cy="390" r="3" fill="#00ff9d" class="bar"/>
+</svg>
